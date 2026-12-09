@@ -688,7 +688,7 @@ class EmailShareLinkTests(unittest.TestCase):
             'bodyPreview': '',
         }
 
-        def graph_fetch(_client_id, _refresh_token, folder, *_args):
+        def graph_fetch(_client_id, _refresh_token, folder, *_args, **_kwargs):
             if folder == 'inbox':
                 return {'success': True, 'emails': [graph_email]}
             return {'success': False, 'error': 'Graph unavailable'}

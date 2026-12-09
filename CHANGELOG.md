@@ -8,12 +8,17 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ## [3.0.37] - 2026-12-05
 
+### Fork
+- 从 `v3.0.32` 同步至 `v3.0.37`，包含按预计到期日刷新 Outlook Token、邮件分享改进和 GPTMail 正文修复。
+- 保留 Pocket ID 登录、本地站点图标和扩展的转发规则入口。浏览器扩展升级至 `0.1.2`。
+
 ### Added
 - 新增「不加载邮件中的远程图片」本机开关（默认关闭），覆盖主站邮件详情（含临时邮箱、信任模式）、分享页和浏览器扩展：渲染前改写 HTML，拦截远程 `img`/`srcset`/`poster`、CSS `url()`/`image-set()`/`@import` 和远程 `<link>`，保留链接，以及 `cid:`/`data:image/`/`blob:`/相对路径的图片（`<style>` 里的 `@import` 一律去掉；开关不改变 DOMPurify 原有的净化规则）；正文上方提示拦截数量并可「加载此封图片」，切换邮件后失效。
 - 浏览器扩展内置 DOMPurify，邮件 HTML 渲染前始终净化。
 
 ### Fixed
 - 邮件正文 iframe 高度每次调整都会在自身高度上再加 100px，正文下方留出大段空白；改为只在内容超出 iframe 时加高，内容随 iframe 变高（100vh 等）时不再继续加（普通视图与全屏查看）。
+- 更新分享页的 Graph 测试替身，接受新版取信调用传入的账号参数。
 
 ## [3.0.36] - 2026-11-28
 

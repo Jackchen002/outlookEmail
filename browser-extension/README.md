@@ -17,12 +17,12 @@
    - Edge: `edge://extensions/`
 2. 打开“开发者模式”。
 3. 点击“加载已解压的扩展程序”。
-4. 选择本仓库里的 `browser-extension` 目录。
+4. 选择本仓库里的 `browser-extension` 目录，或从本仓库的 GitHub Release 下载扩展 ZIP，解压后选择包含 `manifest.json` 的目录。
 5. 安装完成后，工具栏会出现 `OutlookEmail` 扩展入口。
 
 ## 更新扩展
 
-代码更新后，需要在扩展管理页手动重新加载：
+更新已加载的 `browser-extension` 目录后，在扩展管理页手动重新加载。使用发布 ZIP 时，先将新版本解压到原来的扩展目录。
 
 1. 打开 `chrome://extensions/` 或 `edge://extensions/`。
 2. 找到 `OutlookEmail 控制台`。
