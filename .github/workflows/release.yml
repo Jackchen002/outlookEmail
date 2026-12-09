@@ -235,6 +235,11 @@ jobs:
       contents: write
 
     steps:
+      - name: Checkout release source
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.resolve-release.outputs.ref }}
+
       - name: Download packaged executable
         uses: actions/download-artifact@v4
         with:
@@ -247,6 +252,12 @@ jobs:
           pattern: macos-dmg-*
           path: release-assets
           merge-multiple: true
+
+      - name: Package browser extension
+        run: |
+          extension_version="$(python3 -c 'import json; print(json.load(open("browser-extension/manifest.json", encoding="utf-8"))["version"])')"
+          git archive --format=zip \
+            --output="release-assets/OutlookEmail-browser-extension-$extension_version.zip" HEAD:browser-extension
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

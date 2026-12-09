@@ -31,6 +31,7 @@
 - GitHub Release：标题为 `vX.Y.Z`
 - Windows 桌面压缩包：`OutlookEmail-windows-x64-X.Y.Z.zip`
 - macOS 安装包：`OutlookEmail-macos-x64-X.Y.Z.dmg`、`OutlookEmail-macos-arm64-X.Y.Z.dmg`
+- 浏览器扩展：`OutlookEmail-browser-extension-<扩展版本>.zip`
 - Docker 镜像：`ghcr.io/jackchen002/outlookemail:vX.Y.Z`
 
 补充说明：
@@ -148,7 +149,7 @@ git push origin v2.0.16
 
 ### 6. 发布 GitHub Release
 
-最终会创建正式 Release，并上传 Windows 压缩包和 macOS DMG 附件。
+最终会创建正式 Release，并上传 Windows 压缩包、macOS DMG 和浏览器扩展 ZIP。扩展版本来自 `browser-extension/manifest.json`。
 
 ## 发版后核对
 

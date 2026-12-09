@@ -28,15 +28,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: Fetch target branches
+      - name: Sync main into dev when the fork has a dev branch
         run: |
+          dev_ref="$(git ls-remote --heads origin refs/heads/dev)"
+          if [ -z "$dev_ref" ]; then
+            echo "No dev branch to sync."
+            exit 0
+          fi
           git fetch origin main dev
-
-      - name: Merge main into dev
-        run: |
           git checkout -B dev origin/dev
           git merge --no-ff --no-edit origin/main
-
-      - name: Push dev branch
-        run: |
           git push origin dev
